@@ -56,6 +56,9 @@ int no_null_termination_check_test(void);
 int pk_oid_test(void);
 int deprecated_test(void);
 int nop_test(void);
+int pqc_mlkem_test(void);
+int pqc_mldsa_test(void);
+int pqc_slhdsa_test(void);
 
 #ifdef LTC_PKCS_1
 struct ltc_prng_descriptor* no_prng_desc_get(void);
