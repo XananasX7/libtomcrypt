@@ -24,7 +24,8 @@ done > hashsum_tv.txt
 pdiv "Compare hashsum_tv.txt"
 difftroubles=$(diff -i -w -B hashsum_tv.txt notes/hashsum_tv.txt | grep '^<') || true
 if [ -n "$difftroubles" ]; then
-  echo "FAILURE: hashsum_tv.tx"
+  echo "FAILURE: hashsum_tv.txt" >&2
+  echo "$difftroubles" >&2
   diff -i -w -B hashsum_tv.txt notes/hashsum_tv.txt
   echo "hashsum failed"
   exit 1
