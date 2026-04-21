@@ -31,6 +31,7 @@ static const test_function test_functions[] =
       LTC_TEST_FN(rsa_test),
       LTC_TEST_FN(dh_test),
       LTC_TEST_FN(ecc_test),
+      LTC_TEST_FN(ecc_sm2_test),
       LTC_TEST_FN(dsa_test),
       LTC_TEST_FN(ed25519_test),
       LTC_TEST_FN(ed25519_mpi_test),
