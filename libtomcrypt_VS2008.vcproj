@@ -1056,6 +1056,10 @@
 				>
 			</File>
 			<File
+				RelativePath="src\headers\tomcrypt_pqc.h"
+				>
+			</File>
+			<File
 				RelativePath="src\headers\tomcrypt_private.h"
 				>
 			</File>
@@ -2919,6 +2923,74 @@
 					>
 				</File>
 			</Filter>
+		</Filter>
+		<Filter
+			Name="pqc"
+			>
+			<File
+				RelativePath="src\pqc\mldsa.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mldsa_export.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mldsa_import.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mldsa_import_pkcs8.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mldsa_import_x509.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mlkem.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mlkem_export.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mlkem_import.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mlkem_import_pkcs8.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\mlkem_import_x509.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\pqc_algname_match.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\slhdsa.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\slhdsa_export.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\slhdsa_import.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\slhdsa_import_pkcs8.c"
+				>
+			</File>
+			<File
+				RelativePath="src\pqc\slhdsa_import_x509.c"
+				>
+			</File>
 		</Filter>
 		<Filter
 			Name="prngs"
