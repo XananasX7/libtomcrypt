@@ -88,6 +88,7 @@ int sha224_init(hash_state * md)
    LTC_ARGCHK(md != NULL);
 
    md->sha256.state = LTC_ALIGN_BUF(md->sha256.state_buf, 16);
+   md->sha256.align = (unsigned char*)md->sha256.state - md->sha256.state_buf;
 
    md->sha256.curlen = 0;
    md->sha256.length = 0;
