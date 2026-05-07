@@ -186,7 +186,23 @@ static int s_sha1_c_compress(hash_state *md, const unsigned char *buf)
    @param inlen  The length of the data (octets)
    @return CRYPT_OK if successful
 */
-HASH_PROCESS(sha1_c_process, s_sha1_c_compress, sha1, 64)
+static HASH_PROCESS(s_sha1_c_process, s_sha1_c_compress, sha1, 64)
+
+static LTC_INLINE void s_sha1_c_fixup_state(hash_state * md)
+{
+   ulong32 *state = LTC_ALIGN_BUF(md->sha1.state_buf, 16);
+   if (state != md->sha1.state) {
+      XMEMMOVE(state, md->sha1.state_buf + md->sha1.align, 5 * sizeof(ulong32));
+      md->sha1.state = state;
+      md->sha1.align = (unsigned char*)state - md->sha1.state_buf;
+   }
+}
+
+int sha1_c_process (hash_state * md, const unsigned char *in, unsigned long inlen)
+{
+   s_sha1_c_fixup_state(md);
+   return s_sha1_c_process(md, in, inlen);
+}
 
 /**
    Terminate the hash to get the digest
@@ -204,6 +220,8 @@ int sha1_c_done(hash_state * md, unsigned char *out)
     if (md->sha1.curlen >= sizeof(md->sha1.buf)) {
        return CRYPT_INVALID_ARG;
     }
+
+    s_sha1_c_fixup_state(md);
 
     /* increase the length of the message */
     md->sha1.length += md->sha1.curlen * 8;

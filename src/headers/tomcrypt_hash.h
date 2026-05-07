@@ -48,7 +48,7 @@ struct sha1_state {
     ulong64 length;
     ulong32 *state, curlen;
     unsigned char buf[64];
-    unsigned char state_buf[LTC_ALIGNED_BUF_SIZE(ulong32, 5, 16)];
+    unsigned char state_buf[LTC_ALIGNED_BUF_SIZE(ulong32, 5, 16)], align;
 };
 #endif
 
