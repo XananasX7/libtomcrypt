@@ -39,7 +39,7 @@ static int unaligned_hash_md_tests(void)
    for (n = 0; n < 16; n+=8) {
       hash_state *md2 = (void*)&md_buf[n];
       int x;
-      for (x = 0; hash_descriptor[x].name != NULL; x++) {
+      for (x = 0; x < TAB_SIZE && hash_descriptor[x].name != NULL; x++) {
          DO(do_hash_test(&hash_descriptor[x], &md, md2, n));
       }
 
@@ -63,7 +63,7 @@ int cipher_hash_test(void)
    int           x;
 
    /* test block ciphers */
-   for (x = 0; cipher_descriptor[x].name != NULL; x++) {
+   for (x = 0; x < TAB_SIZE && cipher_descriptor[x].name != NULL; x++) {
       DOX(cipher_descriptor[x].test(), cipher_descriptor[x].name);
    }
 
@@ -109,7 +109,7 @@ int cipher_hash_test(void)
 #endif
 
    /* test hashes */
-   for (x = 0; hash_descriptor[x].name != NULL; x++) {
+   for (x = 0; x < TAB_SIZE && hash_descriptor[x].name != NULL; x++) {
       DOX(hash_descriptor[x].test(), hash_descriptor[x].name);
    }
 
